@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Faculty Dashboard — EduPortal</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Page Loader -->
+<div class="page-loader" id="page-loader">
+  <div class="loader-spinner"></div>
+</div>
+
+<div class="dashboard" id="app" style="display:none">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#6366F1"/>
+          <path d="M8 10h16M8 16h10M8 22h13" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="brand-name">EduPortal</span>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Menu</div>
+      <button class="nav-item active" onclick="showPage('dashboard')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-item" onclick="showPage('upload')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload Assignment
+      </button>
+      <button class="nav-item" onclick="showPage('my-assignments')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        My Assignments
+      </button>
+      <button class="nav-item" onclick="showPage('profile')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profile
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar" id="sidebar-avatar">F</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name">Faculty</div>
+          <div class="user-role">Faculty</div>
+        </div>
+        <button class="logout-btn" onclick="handleLogout()" title="Logout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title" id="page-title">Dashboard</div>
+        <div class="topbar-sub" id="page-sub">Welcome back</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span id="dept-badge" class="badge badge-purple"></span>
+      </div>
+    </header>
+
+    <div class="content-area">
+
+      <!-- DASHBOARD PAGE -->
+      <div class="page-section active" id="page-dashboard">
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-icon purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="stat-card-value" id="stat-total">0</div>
+            <div class="stat-card-label">Total Assignments</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="stat-card-value" id="stat-today">0</div>
+            <div class="stat-card-label">Uploaded Today</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon yellow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="stat-card-value" id="stat-subjects">0</div>
+            <div class="stat-card-label">Subjects Covered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon red">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <div class="stat-card-value" id="stat-size">0 MB</div>
+            <div class="stat-card-label">Total Storage Used</div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div class="section-title">Recent Assignments</div>
+          <button class="btn-accent" onclick="showPage('upload')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Upload New
+          </button>
+        </div>
+        <div class="assignments-table" id="recent-table">
+          <div class="table-head">
+            <span>File</span><span>Subject</span><span>Dept</span><span>Sem</span><span>Actions</span>
+          </div>
+          <div id="recent-rows">
+            <div class="empty-state">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <h4>No assignments yet</h4>
+              <p>Upload your first assignment to get started.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPLOAD PAGE -->
+      <div class="page-section" id="page-upload">
+        <div class="upload-card">
+          <h3>Upload Assignment</h3>
+          <div class="upload-grid">
+            <div>
+              <label class="field-label">Subject Name *</label>
+              <input class="field-input" id="up-subject" placeholder="e.g. Data Structures" />
+            </div>
+            <div>
+              <label class="field-label">Department *</label>
+              <select class="field-input" id="up-dept">
+                <option value="">Select department</option>
+                <option>BCA</option><option>BBA</option><option>B.Com</option>
+                <option>BSc CS</option><option>MCA</option><option>MBA</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Semester *</label>
+              <select class="field-input" id="up-sem">
+                <option value="">Select semester</option>
+                <option value="1">Semester 1</option><option value="2">Semester 2</option>
+                <option value="3">Semester 3</option><option value="4">Semester 4</option>
+                <option value="5">Semester 5</option><option value="6">Semester 6</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Due Date (optional)</label>
+              <input class="field-input" type="date" id="up-due" />
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Description (optional)</label>
+            <textarea class="field-input" id="up-desc" rows="2" placeholder="Brief description of the assignment..." style="resize:vertical;margin-bottom:14px"></textarea>
+          </div>
+
+          <div class="drop-zone" id="drop-zone">
+            <input type="file" id="file-input" accept="*/*" onchange="handleFileSelect(this)"/>
+            <div class="drop-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="drop-title">Drop file here or click to browse</div>
+            <div class="drop-sub">PDF, PPT, PPTX, DOC, DOCX, XLS, XLSX, ZIP and more — any format</div>
+            <div class="file-selected" id="file-selected-name"></div>
+          </div>
+
+          <div class="progress-bar-wrap" id="progress-wrap">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+
+          <div class="upload-actions">
+            <button class="btn-secondary" onclick="resetUploadForm()">Clear</button>
+            <button class="btn-accent" id="upload-btn" onclick="handleUpload()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Upload Assignment
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MY ASSIGNMENTS PAGE -->
+      <div class="page-section" id="page-my-assignments">
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="search-input" id="my-search" placeholder="Search by subject or filename..." oninput="filterMyAssignments()"/>
+          </div>
+          <select class="filter-select" id="my-filter-dept" onchange="filterMyAssignments()">
+            <option value="">All Departments</option>
+            <option>BCA</option><option>BBA</option><option>B.Com</option>
+            <option>BSc CS</option><option>MCA</option><option>MBA</option>
+          </select>
+          <select class="filter-select" id="my-filter-sem" onchange="filterMyAssignments()">
+            <option value="">All Semesters</option>
+            <option value="1">Sem 1</option><option value="2">Sem 2</option>
+            <option value="3">Sem 3</option><option value="4">Sem 4</option>
+            <option value="5">Sem 5</option><option value="6">Sem 6</option>
+          </select>
+        </div>
+        <div class="assignments-table">
+          <div class="table-head">
+            <span>File</span><span>Subject</span><span>Dept / Sem</span><span>Uploaded</span><span>Actions</span>
+          </div>
+          <div id="my-assignment-rows">
+            <div class="empty-state">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <h4>No assignments uploaded yet</h4>
+              <p>Your uploaded assignments will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE PAGE -->
+      <div class="page-section" id="page-profile">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="profile-avatar" id="profile-avatar">F</div>
+            <div>
+              <div class="profile-name" id="profile-name">—</div>
+              <div class="profile-meta">Faculty Member</div>
+            </div>
+          </div>
+          <div class="profile-fields">
+            <div class="profile-field">
+              <span class="profile-field-label">Email</span>
+              <span class="profile-field-value" id="profile-email">—</span>
+            </div>
+            <div class="profile-field">
+              <span class="profile-field-label">Department</span>
+              <span class="profile-field-value" id="profile-dept">—</span>
+            </div>
+            <div class="profile-field">
+              <span class="profile-field-label">Role</span>
+              <span class="profile-field-value">Faculty</span>
+            </div>
+            <div class="profile-field">
+              <span class="profile-field-label">Member Since</span>
+              <span class="profile-field-value" id="profile-since">—</span>
+            </div>
+          </div>
+          <div style="margin-top:24px">
+            <button class="btn-secondary" onclick="handleLogout()" style="color:var(--red);border-color:var(--red-soft)">Sign Out</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="delete-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Delete Assignment?</div>
+      <button class="modal-close" onclick="closeDeleteModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p style="font-size:0.875rem;color:var(--text2);margin-bottom:24px;line-height:1.6">This will permanently delete the assignment and its file. Students will no longer be able to access it. This cannot be undone.</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+      <button class="btn-accent" style="background:var(--red)" id="confirm-delete-btn" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, collection, addDoc, query, where, orderBy, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { getStorage, ref, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+
+  const firebaseConfig = {
+  apiKey: "AIzaSyCa6jdkRmO63rlotd5FmNvnzYfvfhWDxKc",
+  authDomain: "college-assignment-portal1.firebaseapp.com",
+  projectId: "college-assignment-portal1",
+  storageBucket: "college-assignment-portal1.firebasestorage.app",
+  messagingSenderId: "558033480286",
+  appId: "1:558033480286:web:e081ff5cd1254f808422cf"
+};
+
+
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const storage = getStorage(app);
+
+  window._auth = auth;
+  window._db = db;
+  window._storage = storage;
+  window._fb = { doc, getDoc, collection, addDoc, query, where, orderBy, getDocs, deleteDoc, signOut, ref, uploadBytesResumable, getDownloadURL, deleteObject };
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) { window.location.href = 'index.html'; return; }
+    const snap = await getDoc(doc(db, 'users', user.uid));
+    if (!snap.exists() || snap.data().role !== 'faculty') {
+      window.location.href = 'index.html'; return;
+    }
+    window._currentUser = { uid: user.uid, email: user.email, ...snap.data() };
+    initDashboard();
+  });
+</script>
+<script src="faculty.js"></script>
+</body>
+</html>
